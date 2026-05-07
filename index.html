@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>林晓风 | 全栈开发者 & AI 爱好者</title>
+    <meta name="description" content="林晓风的个人作品集网站 - 专注于全栈开发、AI应用与创新产品">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 自定义样式 -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Font Awesome 图标 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#8b5cf6',
+                        accent: '#a855f7',
+                        dark: '#0f0f1a',
+                        darker: '#080810'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-darker text-gray-100 font-sans antialiased">
+    <!-- 加载动画 -->
+    <div id="loader" class="fixed inset-0 z-50 bg-darker flex items-center justify-center transition-opacity duration-500">
+        <div class="loader-ring"></div>
+        <div class="loader-ring"></div>
+        <div class="loader-ring"></div>
+    </div>
+
+    <!-- 动态背景 -->
+    <div class="fixed inset-0 -z-10 overflow-hidden">
+        <div class="gradient-bg">
+            <div class="gradient-blob gradient-blob-1"></div>
+            <div class="gradient-blob gradient-blob-2"></div>
+            <div class="gradient-blob gradient-blob-3"></div>
+        </div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- 导航栏 -->
+    <nav class="fixed top-0 left-0 right-0 z-40 transition-all duration-300" id="navbar">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="#" class="text-xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+                    林晓风
+                </a>
+                
+                <!-- 桌面导航 -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#about" class="nav-link">关于</a>
+                    <a href="#skills" class="nav-link">技能</a>
+                    <a href="#projects" class="nav-link">项目</a>
+                    <a href="#contact" class="nav-link">联系</a>
+                    <a href="#chat" class="px-4 py-2 rounded-lg bg-gradient-to-r from-primary to-secondary text-white text-sm font-medium hover:shadow-lg hover:shadow-primary/30 transition-all duration-300">
+                        AI 对话
+                    </a>
+                </div>
+                
+                <!-- 移动端菜单按钮 -->
+                <button class="md:hidden p-2 rounded-lg hover:bg-white/5 transition-colors" id="mobile-menu-btn">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 移动端菜单 -->
+        <div class="hidden md:hidden bg-dark/95 backdrop-blur-lg border-t border-white/5" id="mobile-menu">
+            <div class="px-4 py-4 space-y-3">
+                <a href="#about" class="block px-4 py-2 rounded-lg hover:bg-white/5 transition-colors">关于</a>
+                <a href="#skills" class="block px-4 py-2 rounded-lg hover:bg-white/5 transition-colors">技能</a>
+                <a href="#projects" class="block px-4 py-2 rounded-lg hover:bg-white/5 transition-colors">项目</a>
+                <a href="#contact" class="block px-4 py-2 rounded-lg hover:bg-white/5 transition-colors">联系</a>
+                <a href="#chat" class="block px-4 py-2 rounded-lg bg-gradient-to-r from-primary to-secondary text-white text-center font-medium">AI 对话</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero 区域 -->
+    <section class="min-h-screen flex items-center justify-center px-4 pt-16">
+        <div class="max-w-4xl mx-auto text-center">
+            <!-- 头像 -->
+            <div class="relative inline-block mb-8">
+                <div class="avatar-glow"></div>
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=LinXiaofeng&backgroundColor=6366f1" 
+                     alt="林晓风" 
+                     class="w-32 h-32 sm:w-40 sm:h-40 rounded-full border-4 border-primary/30 object-cover relative z-10">
+            </div>
+            
+            <!-- 姓名 -->
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4">
+                <span class="bg-gradient-to-r from-white via-primary to-accent bg-clip-text text-transparent">
+                    林晓风
+                </span>
+            </h1>
+            
+            <!-- Slogan -->
+            <p class="text-lg sm:text-xl text-gray-400 mb-6 font-mono">
+                <span class="typing-text" id="typing"></span>
+            </p>
+            
+            <!-- 自我介绍 -->
+            <p class="text-gray-400 max-w-2xl mx-auto mb-8 leading-relaxed">
+                热爱技术与创新的全栈开发者，专注于 AI 应用开发与创新产品设计。5年+开发经验，
+                擅长从零到一构建高性能 Web 应用，相信代码可以改变世界。
+            </p>
+            
+            <!-- CTA 按钮 -->
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <a href="#projects" class="group px-8 py-3 rounded-xl bg-gradient-to-r from-primary to-secondary text-white font-medium hover:shadow-xl hover:shadow-primary/30 transition-all duration-300 flex items-center gap-2">
+                    <span>查看项目</span>
+                    <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                </a>
+                <a href="#contact" class="px-8 py-3 rounded-xl border border-white/20 text-white font-medium hover:bg-white/5 hover:border-primary/50 transition-all duration-300">
+                    联系我
+                </a>
+            </div>
+            
+            <!-- 向下滚动提示 -->
+            <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+                <i class="fas fa-chevron-down text-gray-500"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我 -->
+    <section id="about" class="py-20 px-4 scroll-mt-20">
+        <div class="max-w-6xl mx-auto">
+            <div class="section-header">
+                <span class="section-tag">01</span>
+                <h2 class="section-title">关于我</h2>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- 左侧介绍 -->
+                <div class="space-y-6">
+                    <div class="glass-card p-6 rounded-2xl">
+                        <h3 class="text-xl font-semibold mb-4 text-primary">个人背景</h3>
+                        <p class="text-gray-400 leading-relaxed">
+                            毕业于某985高校计算机科学与技术专业，曾在字节跳动、阿里巴巴等一线互联网公司担任高级开发工程师。
+                            现在是一名独立开发者，专注于 AI Native 应用的开发与创新。
+                        </p>
+                    </div>
+                    
+                    <div class="glass-card p-6 rounded-2xl">
+                        <h3 class="text-xl font-semibold mb-4 text-primary">工作理念</h3>
+                        <p class="text-gray-400 leading-relaxed">
+                            追求简洁优雅的代码设计，注重用户体验与产品细节。相信好的产品源于对用户需求的深度理解，
+                            坚持用技术解决实际问题，让科技真正服务于人。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 右侧数据 -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div class="stat-number" data-target="50">0</div>
+                        <div class="stat-label">完成项目</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="stat-number" data-target="5">0</div>
+                        <div class="stat-label">年开发经验</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-number" data-target="20">0</div>
+                        <div class="stat-label">服务用户(K+)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <div class="stat-number" data-target="10">0</div>
+                        <div class="stat-label">获得奖项</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技能 -->
+    <section id="skills" class="py-20 px-4 scroll-mt-20">
+        <div class="max-w-6xl mx-auto">
+            <div class="section-header">
+                <span class="section-tag">02</span>
+                <h2 class="section-title">技术栈 & 专长</h2>
+            </div>
+            
+            <!-- 技能标签云 -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12">
+                <span class="skill-tag">React</span>
+                <span class="skill-tag">Vue.js</span>
+                <span class="skill-tag">Node.js</span>
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">TypeScript</span>
+                <span class="skill-tag">Go</span>
+                <span class="skill-tag">PostgreSQL</span>
+                <span class="skill-tag">MongoDB</span>
+                <span class="skill-tag">Redis</span>
+                <span class="skill-tag">Docker</span>
+                <span class="skill-tag">Kubernetes</span>
+                <span class="skill-tag">AWS</span>
+                <span class="skill-tag">GraphQL</span>
+                <span class="skill-tag">RESTful API</span>
+            </div>
+            
+            <!-- 专长领域 -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="expertise-card">
+                    <div class="expertise-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3 class="expertise-title">AI 应用开发</h3>
+                    <p class="expertise-desc">大语言模型应用、RAG 系统、Agent 开发、Prompt 工程</p>
+                    <div class="expertise-bar">
+                        <div class="expertise-progress" data-width="95"></div>
+                    </div>
+                </div>
+                
+                <div class="expertise-card">
+                    <div class="expertise-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3 class="expertise-title">全栈开发</h3>
+                    <p class="expertise-desc">前后端分离、微服务架构、性能优化、DevOps</p>
+                    <div class="expertise-bar">
+                        <div class="expertise-progress" data-width="90"></div>
+                    </div>
+                </div>
+                
+                <div class="expertise-card">
+                    <div class="expertise-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 class="expertise-title">移动端开发</h3>
+                    <p class="expertise-desc">React Native、Flutter、跨平台应用、小程序</p>
+                    <div class="expertise-bar">
+                        <div class="expertise-progress" data-width="85"></div>
+                    </div>
+                </div>
+                
+                <div class="expertise-card">
+                    <div class="expertise-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3 class="expertise-title">数据工程</h3>
+                    <p class="expertise-desc">数据建模、ETL 流程、数据可视化、数据治理</p>
+                    <div class="expertise-bar">
+                        <div class="expertise-progress" data-width="80"></div>
+                    </div>
+                </div>
+                
+                <div class="expertise-card">
+                    <div class="expertise-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3 class="expertise-title">UI/UX 设计</h3>
+                    <p class="expertise-desc">响应式设计、交互体验、Figma 设计、Design System</p>
+                    <div class="expertise-bar">
+                        <div class="expertise-progress" data-width="75"></div>
+                    </div>
+                </div>
+                
+                <div class="expertise-card">
+                    <div class="expertise-icon">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <h3 class="expertise-title">云原生架构</h3>
+                    <p class="expertise-desc">容器化、CI/CD、Serverless、可观测性</p>
+                    <div class="expertise-bar">
+                        <div class="expertise-progress" data-width="85"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 项目展示 -->
+    <section id="projects" class="py-20 px-4 scroll-mt-20">
+        <div class="max-w-6xl mx-auto">
+            <div class="section-header">
+                <span class="section-tag">03</span>
+                <h2 class="section-title">精选项目</h2>
+            </div>
+            
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 项目卡片 1 -->
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&h=400&fit=crop" alt="AI Chatbot Platform">
+                        <div class="project-overlay">
+                            <a href="#" class="project-link">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                            <a href="#" class="project-link">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tags">
+                            <span class="project-tag">AI</span>
+                            <span class="project-tag">LLM</span>
+                            <span class="project-tag">React</span>
+                        </div>
+                        <h3 class="project-title">AI 智能助手平台</h3>
+                        <p class="project-desc">基于 GPT-4 和 LangChain 构建的智能对话平台，支持多轮对话、文件理解、知识库问答</p>
+                    </div>
+                </div>
+                
+                <!-- 项目卡片 2 -->
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop" alt="Data Analytics Dashboard">
+                        <div class="project-overlay">
+                            <a href="#" class="project-link">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                            <a href="#" class="project-link">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tags">
+                            <span class="project-tag">Vue.js</span>
+                            <span class="project-tag">D3.js</span>
+                            <span class="project-tag">Node.js</span>
+                        </div>
+                        <h3 class="project-title">数据可视化分析平台</h3>
+                        <p class="project-desc">企业级数据分析平台，支持实时数据流处理、多维度可视化、自定义报表生成</p>
+                    </div>
+                </div>
+                
+                <!-- 项目卡片 3 -->
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=600&h=400&fit=crop" alt="Social App">
+                        <div class="project-overlay">
+                            <a href="#" class="project-link">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                            <a href="#" class="project-link">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tags">
+                            <span class="project-tag">React Native</span>
+                            <span class="project-tag">Firebase</span>
+                        </div>
+                        <h3 class="project-title">社交媒体 App</h3>
+                        <p class="project-desc">跨平台社交应用，支持即时通讯、动态发布、智能推荐，注册用户突破 10 万</p>
+                    </div>
+                </div>
+                
+                <!-- 项目卡片 4 -->
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=600&h=400&fit=crop" alt="Code Editor">
+                        <div class="project-overlay">
+                            <a href="#" class="project-link">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                            <a href="#" class="project-link">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tags">
+                            <span class="project-tag">TypeScript</span>
+                            <span class="project-tag">Monaco</span>
+                            <span class="project-tag">WebSocket</span>
+                        </div>
+                        <h3 class="project-title">在线代码编辑器</h3>
+                        <p class="project-desc">支持多人实时协作的在线代码编辑器，提供语法高亮、代码补全、版本控制</p>
+                    </div>
+                </div>
+                
+                <!-- 项目卡片 5 -->
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop" alt="E-commerce Platform">
+                        <div class="project-overlay">
+                            <a href="#" class="project-link">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                            <a href="#" class="project-link">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tags">
+                            <span class="project-tag">Next.js</span>
+                            <span class="project-tag">Stripe</span>
+                            <span class="project-tag">PostgreSQL</span>
+                        </div>
+                        <h3 class="project-title">电商 SaaS 平台</h3>
+                        <p class="project-desc">一站式电商解决方案，包含商品管理、订单系统、支付集成、数据分析</p>
+                    </div>
+                </div>
+                
+                <!-- 项目卡片 6 -->
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&h=400&fit=crop" alt="Security Scanner">
+                        <div class="project-overlay">
+                            <a href="#" class="project-link">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                            <a href="#" class="project-link">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tags">
+                            <span class="project-tag">Go</span>
+                            <span class="project-tag">Docker</span>
+                            <span class="project-tag">K8s</span>
+                        </div>
+                        <h3 class="project-title">云安全扫描器</h3>
+                        <p class="project-desc">自动化云原生应用安全扫描工具，支持 CI/CD 集成、漏洞检测、合规检查</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系方式 -->
+    <section id="contact" class="py-20 px-4 scroll-mt-20">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="section-header">
+                <span class="section-tag">04</span>
+                <h2 class="section-title">联系方式</h2>
+            </div>
+            
+            <p class="text-gray-400 mb-12 max-w-2xl mx-auto">
+                有项目合作、技术交流或只是想打个招呼？随时欢迎联系我！
+            </p>
+            
+            <!-- 社交图标 -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <a href="https://github.com/linxiaofeng" target="_blank" class="social-btn social-github">
+                    <i class="fab fa-github text-xl"></i>
+                    <span>GitHub</span>
+                </a>
+                <a href="mailto:hello@linxiaofeng.com" class="social-btn social-email">
+                    <i class="fas fa-envelope text-xl"></i>
+                    <span>邮箱</span>
+                </a>
+                <a href="#" class="social-btn social-wechat">
+                    <i class="fab fa-weixin text-xl"></i>
+                    <span>微信</span>
+                </a>
+                <a href="#" class="social-btn social-xiaohongshu">
+                    <i class="fab fa-instagram text-xl"></i>
+                    <span>小红书</span>
+                </a>
+                <a href="#" class="social-btn social-twitter">
+                    <i class="fab fa-twitter text-xl"></i>
+                    <span>Twitter</span>
+                </a>
+                <a href="#" class="social-btn social-linkedin">
+                    <i class="fab fa-linkedin text-xl"></i>
+                    <span>LinkedIn</span>
+                </a>
+            </div>
+            
+            <!-- 邮箱大按钮 -->
+            <a href="mailto:hello@linxiaofeng.com" class="inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-primary to-secondary text-white font-medium hover:shadow-xl hover:shadow-primary/30 transition-all duration-300 group">
+                <i class="fas fa-paper-plane text-xl group-hover:-translate-y-1 transition-transform"></i>
+                <span>hello@linxiaofeng.com</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="py-8 px-4 border-t border-white/5">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-gray-500 text-sm">
+            <p>&copy; 2024 林晓风. 用 <i class="fas fa-heart text-red-500"></i> 构建</p>
+            <p>Made with ❤️ & ☕</p>
+        </div>
+    </footer>
+
+    <!-- AI 聊天面板 -->
+    <div id="chat-widget" class="fixed bottom-4 right-4 z-50">
+        <!-- 聊天按钮 -->
+        <button id="chat-toggle" class="w-14 h-14 rounded-full bg-gradient-to-r from-primary to-secondary shadow-lg shadow-primary/30 flex items-center justify-center hover:scale-110 transition-transform duration-300 group">
+            <i class="fas fa-comment-dots text-xl text-white group-hover:rotate-12 transition-transform"></i>
+        </button>
+        
+        <!-- 聊天窗口 -->
+        <div id="chat-window" class="hidden absolute bottom-20 right-0 w-[360px] sm:w-[400px] h-[500px] bg-dark/95 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+            <!-- 聊天头部 -->
+            <div class="chat-header">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-r from-primary to-secondary flex items-center justify-center">
+                        <i class="fas fa-robot text-white"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-white">AI 智能助手</h4>
+                        <p class="text-xs text-green-400 flex items-center gap-1">
+                            <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                            在线
+                        </p>
+                    </div>
+                </div>
+                <button id="chat-close" class="p-2 hover:bg-white/10 rounded-lg transition-colors">
+                    <i class="fas fa-times text-gray-400"></i>
+                </button>
+            </div>
+            
+            <!-- 聊天消息区域 -->
+            <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-4">
+                <!-- AI 欢迎消息 -->
+                <div class="flex gap-3">
+                    <div class="w-8 h-8 rounded-full bg-gradient-to-r from-primary to-secondary flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-robot text-white text-sm"></i>
+                    </div>
+                    <div class="ai-message">
+                        <p>👋 你好！我是林晓风的 AI 助手。</p>
+                        <p class="mt-2">有什么我可以帮你的吗？你可以问我关于林晓风的技能、项目经历，或者只是想聊聊技术话题～</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 快捷问题 -->
+            <div id="quick-questions" class="px-4 pb-2 flex gap-2 flex-wrap">
+                <button class="quick-btn" data-question="你擅长什么技术？">你擅长什么技术？</button>
+                <button class="quick-btn" data-question="你做过哪些项目？">你做过哪些项目？</button>
+                <button class="quick-btn" data-question="如何联系你？">如何联系你？</button>
+            </div>
+            
+            <!-- 聊天输入区域 -->
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="输入消息..." class="chat-input">
+                <button id="chat-send" class="chat-send-btn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 脚本 -->
+    <script src="script.js"></script>
+</body>
+</html>
